@@ -1,0 +1,27 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <a routerLink="/" class="logo">
+        <i class="fas fa-mobile-alt"></i>
+        <span>MobileShop</span>
+      </a>
+
+      <nav class="nav" [class.active]="isMenuOpen">
+        <ul class="nav-list">
+          <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+          <li><a routerLink="/products" routerLinkActive="active">Phones</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a routerLink="/cart" class="cart-icon">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" *ngIf="cartCount > 0">{{ cartCount }}</span>
+        </a>
+        <button class="menu-toggle" (click)="toggleMenu()">
+          <i class="fas" [ngClass]="isMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>

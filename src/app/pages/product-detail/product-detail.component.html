@@ -1,0 +1,78 @@
+<div class="product-detail" *ngIf="product">
+  <div class="container">
+    <nav class="breadcrumb">
+      <a routerLink="/">Home</a>
+      <span>/</span>
+      <a routerLink="/products">Phones</a>
+      <span>/</span>
+      <span>{{ product.name }}</span>
+    </nav>
+    
+    <div class="product-content">
+      <div class="product-gallery">
+        <div class="main-image">
+          <img [src]="selectedImage" [alt]="product. name">
+          <span class="discount-badge" *ngIf="product.originalPrice">-{{ getDiscount() }}%</span>
+        </div>
+        <div class="thumbnail-list" *ngIf="product.images && product.images.length > 1">
+          <img *ngFor="let img of product.images" 
+               [src]="img" 
+               [alt]="product.name"
+               [class.active]="img === selectedImage"
+               (click)="selectImage(img)">
+        </div>
+      </div>
+      
+      <div class="product-info">
+        <span class="product-brand">{{ product.brand }}</span>
+        <h1 class="product-name">{{ product.name }}</h1>
+        
+        <div class="product-rating">
+          <div class="stars">
+            <i *ngFor="let star of getStars(product.rating)" 
+               class="fas fa-star"
+               [class.filled]="star === 1"></i>
+          </div>
+          <span class="rating-value">{{ product.rating }}</span>
+          <span class="reviews">({{ product.reviews }} reviews)</span>
+        </div>
+        
+        <div class="product-price">
+          <span class="current-price">${{ product.price }}</span>
+          <span class="original-price" *ngIf="product.originalPrice">${{ product.originalPrice }}</span>
+          <span class="save-badge" *ngIf="product.originalPrice">Save ${{ product.originalPrice - product.price }}</span>
+        </div>
+        
+        <p class="product-description">{{ product.description }}</p>
+        
+        <div class="stock-status" [class.in-stock]="product.inStock" [class.out-of-stock]="!product.inStock">
+          <i class="fas" [ngClass]="product. inStock ? 'fa-check-circle' : 'fa-times-circle'"></i>
+          {{ product.inStock ?  'In Stock' : 'Out of Stock' }}
+        </div>
+        
+        <div class="quantity-selector" *ngIf="product.inStock">
+          <span>Quantity:</span>
+          <div class="quantity-controls">
+            <button (click)="decrementQuantity()">-</button>
+            <span>{{ quantity }}</span>
+            <button (click)="incrementQuantity()">+</button>
+          </div>
+        </div>
+        
+        <div class="action-buttons" *ngIf="product.inStock">
+          <button class="btn btn-primary btn-large" (click)="addToCart()">
+            <i class="fas fa-shopping-cart"></i>
+            {{ addedToCart ?  'Added to Cart!' : 'Add to Cart' }}
+          </button>
+          <a routerLink="/cart" class="btn btn-secondary btn-large">
+            <i class="fas fa-credit-card"></i>
+            Buy Now
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="product-specs">
+      <h2>Specifications</h2>
+      <div class="specs-grid">
+        <div class="spec-

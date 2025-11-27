@@ -1,0 +1,46 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3><i class="fas fa-mobile-alt"></i> MobileShop</h3>
+        <p>Your trusted destination for premium smartphones.  We offer the latest devices from top brands with competitive prices. </p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/products">All Phones</a></li>
+          <li><a routerLink="/cart">Cart</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Brands</h4>
+        <ul>
+          <li><a routerLink="/products" [queryParams]="{brand: 'apple'}">Apple</a></li>
+          <li><a routerLink="/products" [queryParams]="{brand: 'samsung'}">Samsung</a></li>
+          <li><a routerLink="/products" [queryParams]="{brand: 'google'}">Google</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Contact Us</h4>
+        <ul class="contact-info">
+          <li><i class="fas fa-envelope"></i> support&#64;mobileshop.com</li>
+          <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+          <li><i class="fas fa-map-marker-alt"></i> 123 Tech Street, Silicon Valley</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} MobileShop. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
